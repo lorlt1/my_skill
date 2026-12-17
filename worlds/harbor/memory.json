@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.6",
+  "world_id": "demo-harbor",
+  "fictional": true,
+  "title": "潮水退到第几格",
+  "memories": [
+    {
+      "id": "jetty",
+      "source": "fiction-1",
+      "kind": "habit",
+      "importance": 5,
+      "share": true,
+      "caption": "每次从码头出发，我都会先给渡船拍一张照片，记下那天的潮位。",
+      "emotion": "期待",
+      "name": "清晨渡口",
+      "action": "升起信号旗"
+    },
+    {
+      "id": "film",
+      "source": "fiction-2",
+      "kind": "experience",
+      "importance": 4,
+      "share": true,
+      "caption": "在海边的暗房里，第一张冲洗成功的底片只拍到一双湿漉漉的鞋。",
+      "name": "潮汐照相馆",
+      "action": "冲洗底片",
+      "time": "日落"
+    },
+    {
+      "id": "cat",
+      "source": "fiction-3",
+      "kind": "relationship",
+      "importance": 3,
+      "share": true,
+      "caption": "橘猫总在我收起相机后跳上窗台。后来我学会多留一张底片。",
+      "motif": "cat",
+      "name": "橘猫小屋",
+      "action": "等猫回头"
+    },
+    {
+      "id": "beam",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 4,
+      "share": true,
+      "caption": "再去一次海岛时，我想拍下灯塔的光扫过海雾的瞬间。",
+      "name": "雾港灯塔",
+      "action": "试亮灯塔"
+    }
+  ]
+}

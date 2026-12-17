@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雨夜街角</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;height:100%;color:#fff4d8;font:14px/1.65 "Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 51% 43%,#334765,#18243e 53%,#090f20 98%);user-select:none}
+body:before{content:"";position:fixed;top:75%;left:50%;width:min(90vw,115vh);height:19vh;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#050d20bb,transparent 68%);filter:blur(10px)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}#map{cursor:grab}#map:active{cursor:grabbing}#fx{pointer-events:none}
+button{border:1px solid #d6ecff36;border-radius:40px;background:#14233edb;color:inherit;cursor:pointer;min-height:42px;padding:0 16px;font:inherit;backdrop-filter:blur(10px)}
+button:hover,button:focus-visible{border-color:#ffcc86}
+#hud{transition:opacity .4s}#hud.hide{opacity:0;pointer-events:none}
+nav{position:fixed;top:max(16px,env(safe-area-inset-top));right:18px;display:flex;gap:7px}
+nav button{font-size:18px;padding:0;width:42px}
+footer{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;width:max-content;max-width:94vw;transform:translateX(-50%);text-align:center}
+#tip{font-size:13px;color:#e3efff;text-shadow:0 1px 5px #040f24;margin:0 0 9px;padding:4px 14px;border-radius:22px;background:#101c33ad}
+@media(max-width:540px){#tip{font-size:12px}nav{right:12px}}
+#action,#next{color:#2d2230;border:0;background:#ffd189;padding:0 23px;font-weight:bold;letter-spacing:1px}
+dialog{width:min(380px,90vw);background:#17253aee;border:1px solid #ffdcaf47;border-radius:21px;color:#fff5db;padding:26px;box-shadow:0 25px 80px #030d21aa;backdrop-filter:blur(16px)}
+dialog::backdrop{background:#050e1d42}h2{margin:9px 0 12px;font:600 23px/1.5 serif}
+small{color:#eec691;letter-spacing:2px}#text{white-space:pre-line;line-height:2;margin-bottom:22px;user-select:text}
+#error{position:fixed;inset:35% 12%;text-align:center}
+</style>
+<canvas id="map" aria-label="可旋转的雨夜街角" tabindex="0"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<div id="hud"><nav>
+<button id="audio" title="雨声" aria-label="雨声开关">♫</button>
+<button id="home" title="回到全景" aria-label="回到全景">⌂</button>
+<button id="book" title="记忆手记" aria-label="记忆手记">☰</button>
+</nav><footer><p id="tip"></p><button id="action">走进街角</button></footer></div>
+<dialog id="note"><small id="kicker"></small><h2 id="title"></h2><div id="text"></div><button id="next">继续</button></dialog>
+<p id="error" hidden>无法启动 3D 画面。请用支持 WebGL 的浏览器打开，并启用图形加速。</p>
+<script type="application/json" id="world">/*WORLD*/</script>
+<script>/*RUNTIME*/</script>
+</html>

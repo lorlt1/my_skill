@@ -1,0 +1,56 @@
+{
+  "style_id": "dreamscape-world",
+  "name": "Dreamscape World",
+  "zh_name": "超现实梦境",
+  "status": "experimental",
+  "palette": {
+    "panel": "#2b2048",
+    "text": "#f9edff",
+    "accent": "#ffc3e0",
+    "ink": "#342b61",
+    "cloth": "#8d78ba",
+    "detail": "#efa9c2"
+  },
+  "projection": {
+    "composition": "floating-terraces",
+    "angle": 63,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.13,
+  "movement_animation": {
+    "avatar": "dream",
+    "step_ms": 144
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "pearl"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 0.8
+  },
+  "environment_profile": {
+    "description": "星点缓慢起伏、近处反射与薄雾",
+    "pace": 0.63,
+    "density": 0.88,
+    "suggested_effect": "fireflies"
+  },
+  "ui_theme": {
+    "radius": 24,
+    "font": "serif"
+  },
+  "audio_profile": {
+    "ambient": 0.63,
+    "steps": 0.51
+  },
+  "asset_generation_rules": {
+    "world": "把不可行走的漂浮意象放到外围，几何稳定的珍珠地面提供清晰路线。",
+    "architecture": "环形观测门、珍珠阶台和漂浮玻璃",
+    "texture": "珠光、雾化玻璃与粉色反光",
+    "projection": "高位俯视保持单一平面，悬浮物只在环境画层出现",
+    "interior": "漂浮拱饰、厚玻璃柜、柔和地面",
+    "prompt": "原创超现实梦境。珍珠质地、紫雾光、弧形建筑及轻盈透明碎片。",
+    "gate": "梦境意象与真实可走边界易区分，脚点始终可追踪"
+  }
+}

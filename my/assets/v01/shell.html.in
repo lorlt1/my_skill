@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>My World</title>
+<style>/*__MY_CSS__*/</style>
+<main>
+  <header class="mast">
+    <p class="brand"><span aria-hidden="true" class="star">✦</span> My <span class="slogan">Your memories, your world.</span></p>
+    <div class="headline"><div><h1 id="title">My World</h1><p id="theme"></p></div><span id="style" class="style"></span></div>
+  </header>
+  <div class="atlas">
+    <section class="play" aria-label="世界地图">
+      <div class="view" id="view">
+        <canvas id="map" tabindex="0" aria-label="探索地图"></canvas>
+        <p class="loading" id="loading" role="status">正在展开地图…</p>
+        <div class="region" id="region" hidden></div>
+        <div class="zoom" aria-label="地图缩放"><button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomIn" aria-label="放大">+</button></div>
+      </div>
+      <div class="playbar">
+        <div class="joystick" id="joystick" role="group" aria-label="移动控制"><span id="stick" aria-hidden="true"></span></div>
+        <div class="guidance"><p id="hint" role="status">沿着地面标记寻找记忆。</p><p class="keys"><kbd>WASD</kbd> / <kbd>↑ ↓ ← →</kbd> 移动 <span>·</span> <kbd>E</kbd> 查看</p></div>
+        <button class="primary" type="button" id="interact" disabled>查看记忆 <kbd>E</kbd></button>
+      </div>
+    </section>
+    <aside class="folio" aria-labelledby="log-title">
+      <h2 id="log-title">探索手记</h2>
+      <div class="tally"><span>记忆</span><output id="memoryCount">0 / 0</output></div>
+      <progress id="progress" max="1" value="0" aria-label="记忆探索进度"></progress>
+      <div class="tally collection"><span>收藏品</span><output id="collectCount">0 / 0</output></div>
+      <ul id="collection"></ul>
+      <h3>已读记忆</h3>
+      <ul id="journal"></ul>
+      <p class="save" id="saveStatus"></p>
+    </aside>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <form method="dialog"><button type="submit" class="close" aria-label="关闭记忆">×</button></form>
+  <p class="kind" id="memoryKind"></p>
+  <h2 id="panelTitle"></h2>
+  <p class="summary" id="landmarkText"></p>
+  <p class="story" id="memoryText"></p>
+  <div class="reward" id="reward" hidden><span aria-hidden="true">✦</span><div><strong id="rewardName"></strong><p id="rewardText"></p></div></div>
+  <form method="dialog"><button type="submit" class="primary" autofocus>继续探索</button></form>
+</dialog>
+<script id="world-data" type="application/json">__MY_WORLD_DATA__</script>
+<script id="world-assets" type="application/json">__MY_EMBEDDED_ASSETS__</script>
+<script>/*__MY_LOGIC__*/</script>
+<script>/*__MY_VISUAL__*/</script>
+<script>/*__MY_INTERACTION__*/</script>
+</html>

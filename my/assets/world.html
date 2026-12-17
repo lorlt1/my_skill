@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My</title>
+<style>
+  :root { color-scheme: dark; --ink:#151b19; --panel:#202622; --line:#3d463c; --paper:#fcf0d5; --muted:#c4c5ae; --amber:#f5cb82; --serif:'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:clamp(18px,4vw,60px); color:var(--paper); background:radial-gradient(ellipse at 25% 0%,#303a2d,transparent 55%),var(--ink); font:15px/1.6 'PingFang SC','Microsoft YaHei',sans-serif; }
+  main { max-width:1280px; margin:auto; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible, #scene:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+  button:disabled { cursor:default; opacity:.5; }
+  h1,h2,p { margin:0; }
+  h1,h2 { font-family:var(--serif); line-height:1.15; }
+  header { display:grid; grid-template-columns:1fr auto; align-items:end; gap:12px; margin-bottom:23px; }
+  .brand { grid-column:1/-1; display:flex; align-items:center; gap:12px; color:var(--amber); font:600 16px/1 Georgia,var(--serif); letter-spacing:.12em; }
+  .brand::before { content:'✦'; font-size:18px; }
+  .brand::after { content:''; flex:1; border-top:1px solid var(--line); }
+  h1 { font-size:clamp(42px,6vw,83px); letter-spacing:.035em; }
+  #subtitle { margin-top:8px; color:var(--muted); }
+  .reset { background:transparent; border:1px solid var(--line); border-radius:6px; padding:8px 13px; white-space:nowrap; }
+  .reset:hover,.place:hover { background:#30372c; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 272px; gap:17px; align-items:start; }
+  .game,.journal { border:1px solid var(--line); background:var(--panel); border-radius:11px; overflow:hidden; }
+  #scene { position:relative; aspect-ratio:3/2; overflow:hidden; isolation:isolate; background:#364f44; }
+  #art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; pointer-events:none; }
+  #art[hidden] { display:none; }
+  #terrain { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+  .marker { position:absolute; display:grid; place-items:center; width:36px; height:36px; transform:translate(-50%,-50%); border:1px solid var(--amber); border-radius:50%; background:#18241eee; color:var(--amber); box-shadow:0 2px 8px #0009; z-index:2; }
+  .marker:hover,.marker.near { background:var(--amber); color:#24251d; }
+  .marker.visited { border-color:#e5ebc0; color:#e5ebc0; }
+  .marker.visited:hover,.marker.visited.near { color:#22251d; }
+  #walker { position:absolute; width:clamp(20px,4.5%,48px); aspect-ratio:1; transform:translate(-50%,-83%); image-rendering:pixelated; pointer-events:none; z-index:3; filter:drop-shadow(0 2px 2px #000b); }
+  #walker.walking { animation:step .25s steps(2) infinite alternate; }
+  @keyframes step { to { margin-top:-3px; } }
+  .controls { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:68px; padding:12px 15px; }
+  #hint { color:var(--muted); }
+  kbd { font:12px/1.2 Consolas,monospace; padding:3px 5px; border:1px solid #596253; border-radius:3px; color:var(--paper); white-space:nowrap; }
+  .action { background:var(--amber); color:#252018; border:0; border-radius:6px; padding:7px 12px; white-space:nowrap; }
+  .action kbd { color:inherit; border-color:#9d763f; }
+  .touch { display:none; gap:5px; }
+  .touch button { border:1px solid #5b6556; border-radius:6px; background:#262f28; width:42px; height:40px; touch-action:none; font-size:18px; }
+  .journal { padding:20px 16px 13px; }
+  .journal-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 4px; }
+  .journal h2 { font-size:22px; }
+  #progress { color:var(--amber); font:15px/1 Consolas,monospace; white-space:nowrap; }
+  #meter { display:flex; gap:4px; margin:16px 4px 12px; }
+  #meter span { background:#414b3d; height:3px; flex:1; border-radius:2px; }
+  #meter .filled { background:var(--amber); }
+  #places { display:grid; gap:2px; margin:0; padding:0; list-style:none; }
+  .place { display:flex; align-items:center; gap:10px; width:100%; padding:10px 5px; border:0; border-radius:5px; background:none; text-align:left; }
+  .place .glyph { display:grid; place-items:center; flex:none; width:30px; height:30px; background:#33372a; color:var(--amber); border:1px solid #525540; border-radius:6px; }
+  .place .label { flex:1; }
+  .place .state { color:var(--muted); font-size:12px; }
+  dialog { width:min(450px,calc(100% - 32px)); padding:26px; border:1px solid #66674c; border-radius:11px; background:#242c24; color:var(--paper); box-shadow:0 16px 65px #0009; }
+  dialog::backdrop { background:#0e1510a8; }
+  dialog h2 { font-size:32px; margin-bottom:11px; }
+  dialog p { color:var(--muted); margin-bottom:20px; }
+  .dialog-footer { display:flex; justify-content:flex-end; }
+  @media (max-width:950px) { .layout { grid-template-columns:minmax(0,1fr) 220px; } .journal { padding-inline:12px; } }
+  @media (max-width:720px) {
+    body { padding:16px; }
+    header { margin-bottom:16px; }
+    .layout { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .controls { flex-wrap:wrap; padding-inline:10px; }
+    #hint { flex-basis:100%; font-size:13px; }
+    .touch { display:flex; }
+    .marker { width:32px; height:32px; }
+  }
+  @media (pointer:coarse) { .touch { display:flex; } .action kbd { display:none; } }
+  @media (prefers-reduced-motion:reduce) { #walker.walking { animation:none; } }
+</style>
+<main>
+  <header>
+    <div class="brand">My</div>
+    <div><h1 id="title"></h1><p id="subtitle"></p></div>
+    <button type="button" class="reset" id="reset">重新探索</button>
+  </header>
+  <div class="layout">
+    <section class="game" aria-label="可探索的地图">
+      <div id="scene" tabindex="0" aria-describedby="hint">
+        <canvas id="terrain" width="1000" height="667" aria-hidden="true"></canvas>
+        <img id="art" alt="" hidden>
+        <canvas id="walker" width="16" height="16" aria-hidden="true"></canvas>
+      </div>
+      <div class="controls">
+        <p id="hint" aria-live="polite"></p>
+        <div class="touch" aria-label="方向控制">
+          <button type="button" data-key="ArrowLeft" aria-label="向左走">←</button>
+          <button type="button" data-key="ArrowUp" aria-label="向上走">↑</button>
+          <button type="button" data-key="ArrowDown" aria-label="向下走">↓</button>
+          <button type="button" data-key="ArrowRight" aria-label="向右走">→</button>
+        </div>
+        <button type="button" class="action" id="interact" disabled><kbd>E</kbd> 查看记忆</button>
+      </div>
+    </section>
+    <aside class="journal" aria-labelledby="journal-title">
+      <div class="journal-head"><h2 id="journal-title">记忆手记</h2><span id="progress" aria-label="发现进度" aria-live="polite"></span></div>
+      <div id="meter" aria-hidden="true"></div>
+      <ul id="places"></ul>
+    </aside>
+  </div>
+</main>
+<dialog id="memory" aria-labelledby="memory-title">
+  <h2 id="memory-title"></h2>
+  <p id="memory-text"></p>
+  <form method="dialog" class="dialog-footer"><button class="action" autofocus>继续探索</button></form>
+</dialog>
+<script type="application/json" id="world-data">null</script>
+<script>
+  'use strict';
+  const world = JSON.parse(document.getElementById('world-data').textContent) ?? {
+    title:'雨停以后',
+    subtitle:'试玩预览 · 沿着海岸小路，拾起三段虚构记忆。',
+    width:1000, height:667, trailRadius:29,
+    art:location.protocol === 'file:' ? '../../../../examples/rain-afterglow.png' : null,
+    route:[[503,603],[523,575],[537,535],[566,507],[606,487],[646,463],[660,430],[640,390],[621,359],[632,330],[669,306],[713,294]],
+    places:[
+      { id:'bicycle', name:'海堤单车', point:[537,535], memory:'雨刚停，海风还有点凉。骑到积水边把车停下，才发现水里也有一片晚霞。' },
+      { id:'camera', name:'石墙上的旧相机', point:[646,463], memory:'蜗牛沿石缝慢慢往前爬。为了等它伸出触角，握着旧相机的人也一动不动。' },
+      { id:'perfume', name:'柑橘调香屋', point:[713,294], memory:'窗台上放着晒过的柑橘皮和几只琥珀色小瓶，路走到这里，风里仿佛有橙子的香气。' }
+    ]
+  };
+  const byId = (id) => document.getElementById(id);
+  const scene = byId('scene');
+  const walker = byId('walker');
+  const memory = byId('memory');
+  const interact = byId('interact');
+  const { route, places, width, height, trailRadius } = world;
+  const distance = ([ax, ay], [bx, by]) => Math.hypot(ax - bx, ay - by);
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const pressed = new Set();
+  const touch = new Map();
+  const visited = new Set();
+  const nodes = [];
+  const legs = route.slice(1).map((end, index) => ({ start:route[index], end, length:distance(route[index], end) }));
+  const span = [0];
+  for (const leg of legs) span.push(span.at(-1) + leg.length);
+  const movement = { ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0], w:[0,-1], s:[0,1], a:[-1,0], d:[1,0] };
+  let position = [...route[0]];
+  let waypointQueue = [];
+  let destination = null;
+  let nearest = null;
+
+  document.title = `${world.title} · My`;
+  byId('title').textContent = world.title;
+  byId('subtitle').textContent = world.subtitle;
+  scene.style.aspectRatio = `${width} / ${height}`;
+  const surface = byId('terrain');
+  surface.width = width;
+  surface.height = height;
+  const paint = surface.getContext('2d');
+  paint.fillStyle = '#354d41';
+  paint.fillRect(0, 0, width, height);
+  paint.lineCap = paint.lineJoin = 'round';
+  paint.strokeStyle = '#b9ad7b';
+  paint.lineWidth = trailRadius * 2;
+  paint.beginPath();
+  paint.moveTo(...route[0]);
+  for (const point of route.slice(1)) paint.lineTo(...point);
+  paint.stroke();
+  if (world.art) {
+    const art = byId('art');
+    art.addEventListener('load', () => { art.hidden = false; }, { once:true });
+    art.src = world.art;
+  }
+
+  function put(element, [x,y]) {
+    element.style.left = `${x / width * 100}%`;
+    element.style.top = `${y / height * 100}%`;
+  }
+
+  function project([x,y]) {
+    let best;
+    for (const [index, leg] of legs.entries()) {
+      const [ax, ay] = leg.start;
+      const dx = leg.end[0] - ax;
+      const dy = leg.end[1] - ay;
+      const fraction = clamp(((x - ax) * dx + (y - ay) * dy) / leg.length ** 2, 0, 1);
+      const point = [ax + dx * fraction, ay + dy * fraction];
+      const gap = distance([x,y], point);
+      if (!best || gap < best.gap) best = { point, gap, along:span[index] + leg.length * fraction };
+    }
+    return best;
+  }
+
+  function inTrail([x,y]) {
+    return x >= 0 && y >= 0 && x <= width && y <= height && project([x,y]).gap <= trailRadius;
+  }
+
+  function goTo(point, place = null) {
+    const from = project(position);
+    const to = project(point);
+    let turns = route.filter((_, index) => span[index] > Math.min(from.along, to.along) && span[index] < Math.max(from.along, to.along));
+    if (from.along > to.along) turns.reverse();
+    waypointQueue = [from.point, ...turns, to.point, point];
+    destination = place;
+  }
+
+  function updateJournal() {
+    byId('progress').textContent = `${visited.size} / ${places.length}`;
+    for (const [index, { place, marker, state, bar }] of nodes.entries()) {
+      const seen = visited.has(place.id);
+      marker.classList.toggle('visited', seen);
+      marker.textContent = seen ? '✓' : String(index + 1);
+      state.textContent = seen ? '已发现' : '去看看';
+      bar.classList.toggle('filled', seen);
+    }
+  }
+
+  for (const [index, place] of places.entries()) {
+    const marker = document.createElement('button');
+    marker.type = 'button';
+    marker.className = 'marker';
+    marker.setAttribute('aria-label', `前往${place.name}`);
+    marker.addEventListener('click', () => goTo(place.point, place));
+    put(marker, place.point);
+    scene.append(marker);
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'place';
+    const glyph = document.createElement('span');
+    glyph.className = 'glyph';
+    glyph.textContent = index + 1;
+    glyph.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = place.name;
+    const state = document.createElement('span');
+    state.className = 'state';
+    button.append(glyph, label, state);
+    button.addEventListener('click', () => goTo(place.point, place));
+    item.append(button);
+    byId('places').append(item);
+    const bar = document.createElement('span');
+    byId('meter').append(bar);
+    nodes.push({ place, marker, state, bar });
+  }
+
+  function drawWalker() {
+    const pixels = ['......oo........','.....ohho.......','....ohhhho......','...ohhhhhho.....','...ooooooooo....','.....ofsfo......','....oyyyyo......','...oyyyyyyo.....','...oygggyyo.....','...oygggyoo.....','....oyyyyo......','....oooooo......','.....o..o.......','.....o..o.......','....oo..oo......'];
+    const palette = { o:'#182019', h:'#f5ca82', f:'#874e32', s:'#f9d5a7', y:'#e8ae4f', g:'#466e56' };
+    const paint = walker.getContext('2d');
+    for (const [y,line] of pixels.entries()) {
+      for (const [x,pixel] of [...line].entries()) {
+        if (pixel === '.') continue;
+        paint.fillStyle = palette[pixel];
+        paint.fillRect(x + 1, y + 1, 1, 1);
+      }
+    }
+  }
+
+  function refresh() {
+    put(walker, position);
+    const nearby = nodes.reduce((best, node) => {
+      const gap = distance(position, node.place.point);
+      return gap < best.gap ? { place:node.place, gap } : best;
+    }, { place:null, gap:32 }).place;
+    if (nearest === nearby && byId('hint').textContent) return;
+    nearest = nearby;
+    for (const {place, marker} of nodes) marker.classList.toggle('near', place === nearest);
+    interact.disabled = !nearest;
+    byId('hint').textContent = nearest ? `已靠近${nearest.name}，可以查看记忆。` : '方向键 / WASD 移动，也可以点地图或地点。';
+  }
+
+  function openMemory(place) {
+    if (memory.open) return;
+    visited.add(place.id);
+    updateJournal();
+    byId('memory-title').textContent = place.name;
+    byId('memory-text').textContent = place.memory;
+    waypointQueue = [];
+    destination = null;
+    pressed.clear();
+    touch.clear();
+    memory.showModal();
+  }
+
+  scene.addEventListener('click', (event) => {
+    if (event.target.closest('button')) return;
+    const rect = scene.getBoundingClientRect();
+    const point = [(event.clientX - rect.left) / rect.width * width, (event.clientY - rect.top) / rect.height * height];
+    if (inTrail(point)) goTo(point);
+  });
+  interact.addEventListener('click', () => { if (nearest) openMemory(nearest); });
+  byId('reset').addEventListener('click', () => {
+    position = [...route[0]];
+    waypointQueue = [];
+    destination = null;
+    pressed.clear();
+    touch.clear();
+    visited.clear();
+    updateJournal();
+    refresh();
+  });
+
+  function keyFor(event) { return event.key.length === 1 ? event.key.toLowerCase() : event.key; }
+  window.addEventListener('keydown', (event) => {
+    if (memory.open || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const key = keyFor(event);
+    if (key === 'e' && nearest && !event.repeat) openMemory(nearest);
+    if (!Object.hasOwn(movement, key)) return;
+    event.preventDefault();
+    if (!pressed.has(key)) {
+      moveManually(...movement[key], 10);
+      refresh();
+    }
+    pressed.add(key);
+  });
+  window.addEventListener('keyup', (event) => pressed.delete(keyFor(event)));
+  window.addEventListener('blur', () => { pressed.clear(); touch.clear(); });
+  for (const button of document.querySelectorAll('[data-key]')) {
+    button.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      button.setPointerCapture(event.pointerId);
+      touch.set(event.pointerId, button.dataset.key);
+      moveManually(...movement[button.dataset.key], 10);
+      refresh();
+    });
+    for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+      button.addEventListener(name, (event) => touch.delete(event.pointerId));
+    }
+    button.addEventListener('click', (event) => {
+      if (event.detail !== 0) return;
+      moveManually(...movement[button.dataset.key], 18);
+      refresh();
+    });
+  }
+
+  function moveManually(dx, dy, step) {
+    waypointQueue = [];
+    destination = null;
+    const length = Math.hypot(dx,dy);
+    const x = dx / length * step;
+    const y = dy / length * step;
+    const [px,py] = position;
+    const options = [[px + x, py + y], [px + x, py], [px, py + y]];
+    position = options.find(inTrail) ?? position;
+  }
+
+  function followRoute(step) {
+    while (waypointQueue.length) {
+      const next = waypointQueue[0];
+      const gap = distance(position, next);
+      if (gap > step) {
+        const fraction = step / gap;
+        position = position.map((coordinate, axis) => coordinate + (next[axis] - coordinate) * fraction);
+        return;
+      }
+      step -= gap;
+      position = waypointQueue.shift();
+    }
+    if (destination) {
+      refresh();
+      openMemory(destination);
+    }
+  }
+
+  let lastFrame;
+  function frame(time) {
+    const step = (world.speed ?? 195) * Math.min((time - (lastFrame ?? time)) / 1000, 0.04);
+    lastFrame = time;
+    const previous = position;
+    if (!memory.open) {
+      const active = new Set([...pressed, ...touch.values()]);
+      let dx = 0;
+      let dy = 0;
+      for (const key of active) { dx += movement[key][0]; dy += movement[key][1]; }
+      if (dx || dy) moveManually(dx, dy, step);
+      else if (waypointQueue.length) followRoute(step);
+    }
+    walker.classList.toggle('walking', distance(previous, position) > 0.1);
+    refresh();
+    requestAnimationFrame(frame);
+  }
+
+  drawWalker();
+  updateJournal();
+  refresh();
+  requestAnimationFrame(frame);
+</script>
+</html>

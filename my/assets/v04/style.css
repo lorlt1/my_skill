@@ -1,0 +1,19 @@
+:root[data-style-font="mono"]{--display:Consolas,'Microsoft YaHei',monospace;font-family:Consolas,'Microsoft YaHei',monospace}
+:root[data-style-font="sans"]{--display:'Microsoft YaHei',system-ui,sans-serif}
+:root[data-style]:not([data-style="pixel-world"]) .moment{background:var(--panel);color:var(--ivory);border-color:var(--line)}
+:root[data-style]:not([data-style="pixel-world"]) .overview{box-shadow:0 3px 15px #08081538}
+:root[data-style]:not([data-style="pixel-world"]) .settings select{background:var(--solid-panel);color:var(--ivory)}
+:root[data-style]:not([data-style="pixel-world"]) .primary:enabled{color:var(--style-action-text);border-color:var(--line)}
+:root[data-style]:not([data-style="pixel-world"]) .primary:enabled:hover{background:var(--gold);outline:1px solid var(--ivory)}
+:root[data-style]:not([data-style="pixel-world"]) .reward{background:color-mix(in srgb,var(--panel),var(--gold) 12%)}
+:root[data-style]:not([data-style="pixel-world"]) .joystick{background:color-mix(in srgb,var(--panel),transparent 30%);border-color:var(--gold)}
+:root[data-style]:not([data-style="pixel-world"]) #stick{background:var(--gold);border-color:var(--ivory);box-shadow:none}
+:root[data-style="storybook-world"] .titleplate{border-width:2px;box-shadow:0 4px 3px #513a5740}
+:root[data-style="storybook-world"] .hud-panel{border-width:2px}
+:root[data-style="miniature-world"] .titleplate,:root[data-style="miniature-world"] .overview{border:3px solid #ad8465;box-shadow:0 6px 0 #45322b}
+:root[data-style="future-world"] .titleplate,:root[data-style="future-world"] .overview{border-inline-start:3px solid var(--gold);box-shadow:0 0 12px #66e1ff45}
+:root[data-style="nature-world"] .atlas .overview{outline:1px solid #b8a86265;outline-offset:3px}
+:root[data-style="paper-world"] .titleplate,:root[data-style="paper-world"] .overview{box-shadow:4px 4px 0 #40302e;border-width:2px}
+:root[data-style="ancient-world"] .titleplate,:root[data-style="ancient-world"] .overview{outline:1px solid #8c453e;outline-offset:-4px}
+:root[data-style="dreamscape-world"] .titleplate,:root[data-style="dreamscape-world"] .overview{border-radius:22px;background:linear-gradient(155deg,#322754,#492e60)}
+:root[data-style] .titleplate h1{overflow-wrap:anywhere}

@@ -1,0 +1,56 @@
+{
+  "style_id": "nature-world",
+  "name": "Nature World",
+  "zh_name": "自然岛屿",
+  "status": "supported",
+  "palette": {
+    "panel": "#243d37",
+    "text": "#fff3da",
+    "accent": "#e1c98d",
+    "ink": "#28362b",
+    "cloth": "#60754f",
+    "detail": "#b8a862"
+  },
+  "projection": {
+    "composition": "watershed",
+    "angle": 60,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.08,
+  "movement_animation": {
+    "avatar": "nature",
+    "step_ms": 116
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "sand"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "波纹、枝叶与湾区鸟声",
+    "pace": 1.08,
+    "density": 1.1,
+    "suggested_effect": "waves"
+  },
+  "ui_theme": {
+    "radius": 13,
+    "font": "sans"
+  },
+  "audio_profile": {
+    "ambient": 1,
+    "steps": 0.88
+  },
+  "asset_generation_rules": {
+    "world": "按潮线、坡地和树根布置路径，以一块安静沙地作为邻里活动场。",
+    "architecture": "漂流木风棚、野石、可辨认的海岸退阶",
+    "texture": "沙粒、纤维绳、真叶与水深变化",
+    "projection": "高位斜俯视，浅滩交界与影子避免伪装成可通行路",
+    "interior": "开敞藤棚、竹编室和粗木工具箱",
+    "prompt": "原创岛屿生态画。红树林根、漂木纤维、清澈浅水和漫射热带光。",
+    "gate": "从色阶和潮线能读出深水，探索者在植被上保持清晰"
+  }
+}

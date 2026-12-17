@@ -1,0 +1,56 @@
+{
+  "style_id": "paper-world",
+  "name": "Paper World",
+  "zh_name": "纸艺拼贴",
+  "status": "supported",
+  "palette": {
+    "panel": "#f1e5c9",
+    "text": "#363231",
+    "accent": "#9e4335",
+    "ink": "#40302e",
+    "cloth": "#e3ad69",
+    "detail": "#ad594c"
+  },
+  "projection": {
+    "composition": "folded-layers",
+    "angle": 69,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.12,
+  "movement_animation": {
+    "avatar": "paper",
+    "step_ms": 121
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "fiber"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "悬挂纸带和折扇的轻微转动",
+    "pace": 0.72,
+    "density": 0.65,
+    "suggested_effect": "foliage"
+  },
+  "ui_theme": {
+    "radius": 1,
+    "font": "serif"
+  },
+  "audio_profile": {
+    "ambient": 0.69,
+    "steps": 0.58
+  },
+  "asset_generation_rules": {
+    "world": "按剪纸层级叠地面和建筑，每条可走路径均在一张明确纸面上。",
+    "architecture": "折叠纸屋、插槽式桥和边缘压痕",
+    "texture": "牛皮纸纤维、撕边与套色印痕",
+    "projection": "俯视斜角压平地面，保留纸层厚度",
+    "interior": "展开展页、折纸家具、硬纸脚步",
+    "prompt": "原创纸工拼贴。压纤维的牛皮纸、套印块、逐层切片，保留纸边投影。",
+    "gate": "可见剪切边、纸层影和关节人偶，开口结构可读"
+  }
+}

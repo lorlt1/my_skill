@@ -1,0 +1,56 @@
+{
+  "style_id": "pixel-world",
+  "name": "Pixel World",
+  "zh_name": "高精细像素 RPG",
+  "status": "supported",
+  "palette": {
+    "panel": "#152521",
+    "text": "#fff1d6",
+    "accent": "#f0c889",
+    "ink": "#263345",
+    "cloth": "#456f66",
+    "detail": "#ac8360"
+  },
+  "projection": {
+    "composition": "repair-yard",
+    "angle": 48,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.28,
+  "movement_animation": {
+    "avatar": "pixel",
+    "step_ms": 105
+  },
+  "texture_rules": {
+    "sampling": "nearest",
+    "material": "pixel"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "小颗粒炊烟、草叶摆动",
+    "pace": 1,
+    "density": 1,
+    "suggested_effect": "smoke"
+  },
+  "ui_theme": {
+    "radius": 6,
+    "font": "serif"
+  },
+  "audio_profile": {
+    "ambient": 0.96,
+    "steps": 0.84
+  },
+  "asset_generation_rules": {
+    "world": "按像素簇组织木工坊、莎草和碎石，保留门槛、道路转角和木地板的硬边。",
+    "architecture": "潮线木屋、碎石台阶、低矮栅栏",
+    "texture": "屋瓦、树丛和麻布各有独立像素簇",
+    "projection": "稳定的高位三分之四投影，不用透视消失点",
+    "interior": "独立工作台、原木层板、木质脚步",
+    "prompt": "高精细原创像素画。离散色阶，压实像素簇，少用虚化光晕。",
+    "gate": "边缘清晰，四向步态与足点接地可辨"
+  }
+}

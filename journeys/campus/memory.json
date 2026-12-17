@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.8",
+  "world_id": "demo-campus",
+  "fictional": true,
+  "title": "坡上的第七盏灯",
+  "memories": [
+    {
+      "id": "workbench",
+      "source": "fiction-1",
+      "kind": "experience",
+      "importance": 5,
+      "share": true,
+      "caption": "在山城读设计研究生时，我把薄木片磨到透光，用它做出第一盏台灯。",
+      "emotion": "专注",
+      "name": "薄木工坊",
+      "action": "点亮木灯",
+      "dialogue": {
+        "hello": "试试这片薄木。顺着纹路磨，等光从木片背面透出来。",
+        "reply": "透光了！选一盏喜欢的灯，我把同样的颜色挂到门口。",
+        "again": "门口那盏灯，一直给晚归的人照着路。"
+      },
+      "echo": {
+        "from": "basket",
+        "line": "刚才那声球响，我在这儿也听见了。"
+      }
+    },
+    {
+      "id": "basket",
+      "source": "fiction-2",
+      "kind": "habit",
+      "importance": 4,
+      "share": true,
+      "caption": "每到傍晚，球碰到篮板的回声，就提醒我该从工作室出来了。",
+      "name": "晚风球场",
+      "action": "投出最后一球",
+      "time": "傍晚",
+      "dialogue": {
+        "hello": "听见篮板的回声了吗？还有最后一球。",
+        "reply": "好球！傍晚这阵风刚好把球送进了筐。",
+        "again": "天快黑了，老位置再来一球？"
+      },
+      "echo": {
+        "from": "workbench",
+        "line": "从这儿能看见工坊的灯。"
+      }
+    },
+    {
+      "id": "stacks",
+      "source": "fiction-3",
+      "kind": "experience",
+      "importance": 3,
+      "share": true,
+      "caption": "闭馆前的十分钟，我会在图书馆窗边画完一天的最后一张草图。",
+      "name": "窗边图书馆",
+      "action": "翻开草图",
+      "dialogue": {
+        "hello": "闭馆前还有十分钟。把书签放在画着灯的那页吧。",
+        "reply": "借阅章盖好了，窗边的位置给你留着。",
+        "again": "窗边那本草图还翻在这一页。"
+      }
+    },
+    {
+      "id": "tomorrow",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 4,
+      "share": true,
+      "caption": "我想把手绘的灯做成能听懂声音的装置，再带回山上的实验室。",
+      "name": "声光实验室",
+      "action": "试亮概念灯",
+      "dialogue": {
+        "hello": "想试试让声音变成光吗？先调一调这两条波形。",
+        "reply": "在这次想象里，灯已经听得懂信号了。",
+        "again": "想换个颜色，试试另一种可能吗？"
+      },
+      "echo": {
+        "from": "workbench",
+        "line": "工坊里的那一束光，也可以有声音。"
+      }
+    }
+  ]
+}

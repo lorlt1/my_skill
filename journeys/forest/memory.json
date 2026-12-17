@@ -1,0 +1,101 @@
+{
+  "schema_version": "0.8",
+  "world_id": "demo-forest",
+  "fictional": true,
+  "title": "春天的借阅卡",
+  "memories": [
+    {
+      "id": "class",
+      "source": "fiction-1",
+      "kind": "experience",
+      "importance": 5,
+      "share": true,
+      "caption": "到山村小学教书的第一天，孩子们把一片叶子夹进了我的课本。",
+      "emotion": "温暖",
+      "name": "林间小学",
+      "action": "敲响下课铃",
+      "dialogue": {
+        "hello": "这片叶子先夹在课本里吧。下课铃该响了。",
+        "reply": "最后一声铃响，风把书页翻到了那片叶子。",
+        "again": "你看，这页课本上还留着叶脉。"
+      }
+    },
+    {
+      "id": "garden",
+      "source": "fiction-2",
+      "kind": "habit",
+      "importance": 4,
+      "share": true,
+      "caption": "午后，我们轮流给菜园浇水。门口那一排向日葵总朝着操场。",
+      "name": "向阳花圃",
+      "action": "给幼苗浇水",
+      "time": "午后",
+      "dialogue": {
+        "hello": "看见朝着操场的三株小苗了吗？一株浇一次。",
+        "reply": "花苞打开了，挑一种你喜欢的颜色吧。",
+        "again": "这排花还是朝着操场。"
+      },
+      "echo": {
+        "from": "class",
+        "line": "下课铃响了，该轮到我们浇水了。"
+      }
+    },
+    {
+      "id": "books",
+      "source": "fiction-3",
+      "kind": "experience",
+      "importance": 4,
+      "share": true,
+      "caption": "我把旧书架搬到走廊尽头，写下第一张借阅卡。",
+      "name": "走廊书屋",
+      "action": "盖下借阅章",
+      "dialogue": {
+        "hello": "走廊尽头的书架摆好了，来盖第一枚借阅章吧。",
+        "reply": "这张借阅卡有了第一个印记。",
+        "again": "旧书架上多了一道浅浅的印痕。"
+      },
+      "echo": {
+        "from": "class",
+        "line": "夹在课本里的叶子，也能当书签呢。"
+      }
+    },
+    {
+      "id": "seeds",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 3,
+      "share": true,
+      "caption": "我想建一间小温室，让每个班都能留下一罐自己的种子。",
+      "name": "种子温室",
+      "action": "种下心愿",
+      "dialogue": {
+        "hello": "假如每个班都有自己的种子罐，你想先种什么？",
+        "reply": "试种的小苗冒头了，选一种花色吧。",
+        "again": "这里随时可以再试种一次。"
+      },
+      "echo": {
+        "from": "garden",
+        "line": "把花圃里的种子也带进这个愿望吧。"
+      }
+    },
+    {
+      "id": "mail",
+      "source": "fiction-5",
+      "kind": "relationship",
+      "importance": 2,
+      "share": true,
+      "caption": "每年秋天，我都把压平的叶子装进信封，寄给已经毕业的孩子。",
+      "name": "秋叶邮所",
+      "action": "投递明信片",
+      "dialogue": {
+        "hello": "叶子压平了。贴好邮票，把信放进这座小村的信箱吧。",
+        "reply": "叶子收好了。想在信封上留哪一枚邮戳？",
+        "again": "秋天的颜色还能从信封边上透出来。"
+      },
+      "echo": {
+        "from": "books",
+        "line": "借阅卡和信封一样，都能把一段时间留住。"
+      }
+    }
+  ]
+}

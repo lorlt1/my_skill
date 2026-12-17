@@ -1,0 +1,56 @@
+{
+  "style_id": "future-world",
+  "name": "Future World",
+  "zh_name": "未来科幻",
+  "status": "supported",
+  "palette": {
+    "panel": "#101f32",
+    "text": "#e6f9ff",
+    "accent": "#66e1ff",
+    "ink": "#121c33",
+    "cloth": "#3b6589",
+    "detail": "#6ce4ee"
+  },
+  "projection": {
+    "composition": "transit-spine",
+    "angle": 58,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.15,
+  "movement_animation": {
+    "avatar": "future",
+    "step_ms": 85
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "alloy"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "克制的路径信号和设备通风",
+    "pace": 1.18,
+    "density": 0.7,
+    "suggested_effect": "reflection"
+  },
+  "ui_theme": {
+    "radius": 3,
+    "font": "mono"
+  },
+  "audio_profile": {
+    "ambient": 0.8,
+    "steps": 0.59
+  },
+  "asset_generation_rules": {
+    "world": "路、平台和展舱围绕一条结构清楚的交通轴线。",
+    "architecture": "合金模块、保温玻璃、可见安全边缘",
+    "texture": "拉丝合金、复合板和弹性防滑面",
+    "projection": "正交高位投影，同一平面层通过门切换",
+    "interior": "检修舱、图层式材料标签、金属脚步",
+    "prompt": "原创科幻环境。功能化模块、钛合金接缝、导航灯带与冷色漫反射。",
+    "gate": "关闭高亮后仍可从材料和轴线辨认科幻空间"
+  }
+}

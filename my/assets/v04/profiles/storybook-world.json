@@ -1,0 +1,56 @@
+{
+  "style_id": "storybook-world",
+  "name": "Storybook World",
+  "zh_name": "童话手绘",
+  "status": "supported",
+  "palette": {
+    "panel": "#f3e2c8",
+    "text": "#302537",
+    "accent": "#91505e",
+    "ink": "#513a57",
+    "cloth": "#899078",
+    "detail": "#b26970"
+  },
+  "projection": {
+    "composition": "page-spread",
+    "angle": 53,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.14,
+  "movement_animation": {
+    "avatar": "storybook",
+    "step_ms": 132
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "wash"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "微风扬起笔触形花瓣",
+    "pace": 0.65,
+    "density": 0.84,
+    "suggested_effect": "leaves"
+  },
+  "ui_theme": {
+    "radius": 17,
+    "font": "serif"
+  },
+  "audio_profile": {
+    "ambient": 0.72,
+    "steps": 0.67
+  },
+  "asset_generation_rules": {
+    "world": "用弯曲路缘和宽阔前景展开绘本跨页，地标用夸张屋脊和高窗。",
+    "architecture": "粉刷矮屋、拱窗、弯曲花园路",
+    "texture": "干刷、粉彩与纸面颗粒",
+    "projection": "画面可有印刷叠色，建筑落在高位三分之四地面",
+    "interior": "圆拱窗、壁纸和缝线地毯",
+    "prompt": "原创新绘本。用不透明水粉、手绘勾线和洗色纸张表现自然弧线。",
+    "gate": "灰度下仍能由轮廓和笔触认出绘本风格"
+  }
+}

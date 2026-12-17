@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.6",
+  "world_id": "demo-harbor",
+  "title": "潮水退到第几格",
+  "fictional": true,
+  "terrain": "coast",
+  "landscape": "海港群岛",
+  "daylight": "dusk",
+  "resident": "渡口看守",
+  "surface": "木栈桥",
+  "places": [
+    {
+      "id": "jetty",
+      "name": "清晨渡口",
+      "kind": "habit",
+      "caption": "每次从码头出发，我都会先给渡船拍一张照片，记下那天的潮位。",
+      "action": "升起信号旗",
+      "motif": "pier",
+      "effect": "flag",
+      "stop": [
+        -4.5,
+        3.2
+      ],
+      "at": [
+        -5.006,
+        1.809
+      ]
+    },
+    {
+      "id": "film",
+      "name": "潮汐照相馆",
+      "kind": "experience",
+      "caption": "在海边的暗房里，第一张冲洗成功的底片只拍到一双湿漉漉的鞋。",
+      "action": "冲洗底片",
+      "motif": "photo",
+      "effect": "flash",
+      "stop": [
+        -1.75,
+        0.1
+      ],
+      "at": [
+        -1.75,
+        -1.38
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "橘猫小屋",
+      "kind": "relationship",
+      "caption": "橘猫总在我收起相机后跳上窗台。后来我学会多留一张底片。",
+      "action": "等猫回头",
+      "motif": "cat",
+      "effect": "companion",
+      "stop": [
+        2.25,
+        2.35
+      ],
+      "at": [
+        3.73,
+        2.35
+      ]
+    },
+    {
+      "id": "beam",
+      "name": "雾港灯塔",
+      "kind": "goal",
+      "caption": "再去一次海岛时，我想拍下灯塔的光扫过海雾的瞬间。",
+      "action": "试亮灯塔",
+      "motif": "beacon",
+      "effect": "beam",
+      "stop": [
+        4.1,
+        -2.0
+      ],
+      "at": [
+        4.1,
+        -3.48
+      ]
+    }
+  ],
+  "paths": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "spawn": 0
+}

@@ -1,0 +1,56 @@
+{
+  "style_id": "ancient-world",
+  "name": "Ancient World",
+  "zh_name": "古风山海",
+  "status": "experimental",
+  "palette": {
+    "panel": "#ebe3cf",
+    "text": "#282d2b",
+    "accent": "#8c453e",
+    "ink": "#2d3b34",
+    "cloth": "#677b64",
+    "detail": "#ba7953"
+  },
+  "projection": {
+    "composition": "shanshui-court",
+    "angle": 53,
+    "view": "fixed-planar",
+    "camera_span": 1
+  },
+  "character_scale": 1.2,
+  "movement_animation": {
+    "avatar": "ancient",
+    "step_ms": 137
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "ink"
+  },
+  "lighting_profile": {
+    "shadow": 0.28,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "远层水纹、松针与薄雾",
+    "pace": 0.54,
+    "density": 0.82,
+    "suggested_effect": "leaves"
+  },
+  "ui_theme": {
+    "radius": 5,
+    "font": "serif"
+  },
+  "audio_profile": {
+    "ambient": 0.76,
+    "steps": 0.64
+  },
+  "asset_generation_rules": {
+    "world": "借青绿山水的留白组织台地与院落，用曲线松冠形成视线引导。",
+    "architecture": "榫卯亭屋、青石台阶、墨色屋脊",
+    "texture": "宣纸墨色、矿物颜料和青石纹",
+    "projection": "高位散点观察统一投影到可走庭院平面",
+    "interior": "木格窗、矮榻和卷轴柜",
+    "prompt": "原创新中式山水。墨笔和矿物颜料，可见纸纤维、松影、肤线，避免摄影透视。",
+    "gate": "衣袍与屋檐用笔一致，墨边未吞掉入口提示"
+  }
+}

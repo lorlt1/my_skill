@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My · 记忆漫游</title>
+<style>
+*{box-sizing:border-box}
+body{--paper:#fff9ed;--back:#eeb98b;--ink:#3b302c;--accent:#a64a2c;--tone:#fff0cf;
+margin:0;overflow:hidden;user-select:none;height:100dvh;color:var(--ink);background:radial-gradient(ellipse at 50% 35%,var(--tone),transparent 66%),linear-gradient(140deg,var(--paper),var(--back));font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+body[data-land=coast]{--paper:#f0f9f4;--tone:#e3f5eb;--back:#7abaca;--ink:#173e52;--accent:#216481}
+body[data-land=grove]{--paper:#faf4dc;--tone:#f5f4d0;--back:#96be9c;--ink:#223e31;--accent:#397557}
+body:before{content:"";position:fixed;top:61%;left:50%;width:min(82vw,96vh);height:min(37vw,42vh);transform:translate(-50%,-50%);background:radial-gradient(ellipse,#36291970,transparent 69%);filter:blur(10px)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}#map{cursor:grab}#map:active{cursor:grabbing}
+#fx,header{pointer-events:none}
+header,nav,footer,aside,#pad,#leave{position:fixed}header{left:3.6vw;top:4.6vh;max-width:37vw}
+small{font:700 11px system-ui,sans-serif;letter-spacing:.18em;color:var(--accent)}
+h1,h2{font-family:"Songti SC","SimSun",serif;font-weight:700;letter-spacing:.05em;line-height:1.23}
+h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(22px,2.9vw,46px);margin:9px 0 13px;text-wrap:balance}
+h2{font-size:26px;margin:8px 0}
+#progress{font-size:13px;letter-spacing:.045em;display:flex;align-items:center;gap:9px}
+#dots{display:flex;gap:4px}#dots i{display:inline-block;width:7px;height:7px;border-radius:10px;border:1px solid var(--accent)}
+#dots .lit{background:var(--accent)}
+nav,aside{right:3.5vw;display:flex;gap:3px;padding:4px;border-radius:32px;background:#fffcf270;border:1px solid #ffffffac;backdrop-filter:blur(14px)}
+nav{top:4.8vh;max-width:52vw;overflow:auto}nav button{flex:none}aside{bottom:4.3vh}
+button{background:none;color:inherit;font:inherit;min-height:40px;border-radius:30px;border:0;cursor:pointer;padding:0 17px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:hover{background:#fff9}button[aria-pressed=true],#go,#close{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.7}aside button{width:40px;padding:0;font:20px system-ui}
+footer{text-align:center;bottom:4.5vh;left:50%;width:max-content;max-width:95vw;transform:translateX(-50%)}
+#tips{font-size:12px;margin-bottom:9px;letter-spacing:.035em;text-shadow:0 1px 3px #fff7dd}
+#go,#leave{min-height:46px;box-shadow:0 7px 19px #1d23231f}
+#go{min-width:176px;max-width:min(92vw,340px);font-weight:600;padding:0 20px}
+#leave{left:3.6vw;bottom:4.5vh;background:#fff9eaef}
+#pad{left:5vw;bottom:14vh;touch-action:none;display:none;width:102px;height:102px;border-radius:50%;border:1px solid #fff9;background:#fff3;place-items:center}
+#stick{border:1px solid #fff;display:block;border-radius:50%;width:43px;height:43px;background:#fff9edd6;box-shadow:0 3px 7px #23232622}
+dialog{width:min(390px,89vw);color:var(--ink);background:var(--paper);border:0;border-radius:23px;padding:28px;box-shadow:0 24px 78px #1a211c59}
+dialog::backdrop{background:#14232152}#story,h2{overflow-wrap:anywhere}#story{font-size:16px;line-height:2;white-space:pre-line;user-select:text}
+#error{position:fixed;inset:40% 12%;text-align:center}
+body.quiet :is(header,nav,footer,aside,#leave,#pad),[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:690px){#pad{display:grid}}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ header{left:6vw;top:4vh;max-width:88vw}h1{font-size:25px;margin:5px 0}nav{left:6vw;top:17vh;right:auto;max-width:90vw}
+ nav button{font-size:13px;padding:0 11px;min-height:35px}aside{right:5vw;bottom:15vh}aside button{width:36px;min-height:36px}
+ footer{bottom:max(3.2vh,env(safe-area-inset-bottom))}#tips{font-size:11px}
+ #leave{left:auto;right:6vw;top:24vh;bottom:auto;min-height:37px}#pad{width:87px;height:87px}
+}
+@media(max-width:740px){h1{font-size:clamp(18px,2.95vh,25px);-webkit-line-clamp:1}#progress{font-size:12px}#dots{gap:2px}#dots i{width:5px;height:5px}#go{font-size:13px}}
+@media(max-height:540px){header{top:10px}h1{font-size:18px}nav{left:auto;right:10px;top:8px}#tips{display:none}
+ footer,aside{bottom:7px}#leave{top:65px;bottom:auto;left:auto;right:11px}#pad{width:76px;height:76px;bottom:8px}
+}
+</style>
+<canvas id="map" tabindex="0" aria-label="可自由行走、旋转的微缩地景"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header><small id="label"></small><h1 id="title"></h1><div id="progress"><span id="dots"></span><span id="count"></span></div></header>
+<nav id="worlds" aria-label="切换世界"></nav>
+<aside><button id="minus" aria-label="缩小">−</button><button id="reset" aria-label="回到全景">⌂</button><button id="plus" aria-label="放大">+</button><button id="hide" aria-label="隐藏界面，点画面恢复">◌</button></aside>
+<div id="pad" aria-label="移动摇杆"><span id="stick"></span></div>
+<button id="leave" hidden>↩ 回到室外</button>
+<footer><div id="tips"></div><button id="go"></button></footer>
+<dialog id="note"><small id="kind"></small><h2 id="name"></h2><p id="story"></p><button id="close">继续走走</button></dialog>
+<p id="error" hidden>浏览器无法启动 WebGL，请检查图形加速设置。</p>
+<script id="world" type="application/json">{"choices":/*WORLDS*/}</script>
+<script>/*RUNTIME*/</script>
+</html>

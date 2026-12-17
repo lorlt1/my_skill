@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.6",
+  "world_id": "demo-campus",
+  "title": "坡上的第七盏灯",
+  "fictional": true,
+  "terrain": "ridge",
+  "landscape": "山城校园",
+  "daylight": "dusk",
+  "resident": "校园值日生",
+  "surface": "石阶",
+  "places": [
+    {
+      "id": "workbench",
+      "name": "薄木工坊",
+      "kind": "experience",
+      "caption": "在山城读设计研究生时，我把薄木片磨到透光，用它做出第一盏台灯。",
+      "action": "点亮木灯",
+      "motif": "studio",
+      "effect": "light",
+      "stop": [
+        3.12,
+        3.008
+      ],
+      "at": [
+        4.402,
+        2.268
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "晚风球场",
+      "kind": "habit",
+      "caption": "每到傍晚，球碰到篮板的回声，就提醒我该从工作室出来了。",
+      "action": "投出最后一球",
+      "motif": "court",
+      "effect": "basket",
+      "stop": [
+        3.031,
+        -2.082
+      ],
+      "at": [
+        3.031,
+        -3.562
+      ]
+    },
+    {
+      "id": "stacks",
+      "name": "窗边图书馆",
+      "kind": "experience",
+      "caption": "闭馆前的十分钟，我会在图书馆窗边画完一天的最后一张草图。",
+      "action": "翻开草图",
+      "motif": "library",
+      "effect": "pages",
+      "stop": [
+        -3.12,
+        -2.008
+      ],
+      "at": [
+        -3.12,
+        -3.488
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "name": "声光实验室",
+      "kind": "goal",
+      "caption": "我想把手绘的灯做成能听懂声音的装置，再带回山上的实验室。",
+      "action": "试亮概念灯",
+      "motif": "lab",
+      "effect": "light",
+      "stop": [
+        -3.031,
+        3.082
+      ],
+      "at": [
+        -4.313,
+        2.342
+      ]
+    }
+  ],
+  "paths": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "spawn": 0
+}

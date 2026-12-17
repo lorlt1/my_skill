@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My</title>
+<style>
+  :root { color-scheme:dark; --ink:#171e21; --well:#20292d; --line:#465052; --paper:#f8eaD3; --soft:#c5c2ad; --gold:#f0bd79; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:clamp(16px,4vw,54px); background:radial-gradient(ellipse at 15% 0,#313c36,transparent 60%),var(--ink); color:var(--paper); font:15px/1.55 'PingFang SC','Microsoft YaHei',sans-serif; }
+  main { max-width:1260px; margin:auto; }
+  header { margin:0 0 22px; }
+  .brand { display:flex; align-items:center; gap:12px; margin-bottom:15px; color:var(--gold); font:600 16px Georgia,serif; letter-spacing:.12em; }
+  .brand::after { content:''; flex:1; border-top:1px solid var(--line); }
+  h1,h2,p { margin:0; }
+  h1,h2 { font-family:'Songti SC',STSong,SimSun,serif; }
+  h1 { font-size:clamp(36px,5.2vw,72px); line-height:1.05; }
+  #subtitle { color:var(--soft); margin-top:9px; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; align-items:start; gap:16px; }
+  .game,aside { background:var(--well); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .map-header { display:flex; justify-content:space-between; gap:12px; padding:10px 15px; }
+  #clock { color:var(--gold); font:14px/1.65 Consolas,monospace; white-space:nowrap; }
+  canvas { display:block; width:100%; height:auto; background:#31444d; image-rendering:pixelated; touch-action:manipulation; }
+  button { border:1px solid var(--line); border-radius:5px; background:#273236; color:var(--paper); padding:7px 10px; font:inherit; cursor:pointer; }
+  button:hover { background:#354347; }
+  :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .primary { background:var(--gold); color:#241f1b; border-color:var(--gold); }
+  .primary:hover { background:#f8d39b; }
+  .controls { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:60px; padding:10px 14px; flex-wrap:wrap; }
+  #hint { color:var(--soft); min-height:1.55em; }
+  .touch { display:none; gap:4px; }
+  .touch button { min-width:42px; min-height:42px; touch-action:none; }
+  aside { padding:16px; }
+  aside h2 { font-size:20px; }
+  #bag { padding:0; list-style:none; margin:10px 0 17px; color:var(--soft); }
+  #bag .item::before { content:'◆'; color:var(--gold); padding-right:8px; font-size:.7em; }
+  .save { display:flex; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:13px; gap:7px; }
+  #saveStatus { min-height:2.8em; margin-top:9px; color:var(--soft); font-size:12px; }
+  dialog { width:min(490px,calc(100% - 28px)); max-height:calc(100% - 28px); padding:22px; border:1px solid #6d7262; border-radius:8px; background:#293332; color:var(--paper); }
+  dialog::backdrop { background:#111919ad; }
+  dialog h2 { margin-bottom:10px; }
+  dialog p { color:var(--soft); white-space:pre-line; }
+  #options { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  dialog form { margin-top:14px; }
+  kbd { font:12px Consolas,monospace; background:#0002; border-radius:3px; padding:2px 4px; }
+  @media (max-width:760px) { .layout { grid-template-columns:minmax(0,1fr); } .touch { display:flex; } #hint { flex-basis:100%; font-size:13px; } }
+  @media (pointer:coarse) { .touch { display:flex; } }
+</style>
+<main>
+  <header>
+    <div class="brand">✦ My</div>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </header>
+  <div class="layout">
+    <section class="game" aria-label="个人世界">
+      <div class="map-header"><strong id="place"></strong><span id="clock"></span></div>
+      <canvas id="map" tabindex="0" aria-label="地图。使用方向键或 WASD 行走，靠近物件后按 E。"></canvas>
+      <div class="controls">
+        <p id="hint" aria-live="polite"></p>
+        <div class="touch" aria-label="方向控制">
+          <button type="button" data-dir="left" aria-label="向左">←</button><button type="button" data-dir="up" aria-label="向上">↑</button><button type="button" data-dir="down" aria-label="向下">↓</button><button type="button" data-dir="right" aria-label="向右">→</button>
+        </div>
+        <button class="primary" type="button" id="interact" disabled><kbd>E</kbd> 互动</button>
+      </div>
+    </section>
+    <aside aria-labelledby="bagTitle">
+      <h2 id="bagTitle">背包</h2>
+      <ul id="bag"></ul>
+      <div class="save">
+        <button id="export" type="button">导出存档</button><button id="import" type="button">导入存档</button>
+        <input id="saveFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="saveStatus" aria-live="polite"></p>
+    </aside>
+  </div>
+</main>
+<dialog id="interaction" aria-labelledby="entityName">
+  <h2 id="entityName"></h2>
+  <p id="entityText" aria-live="polite"></p>
+  <div id="options"></div>
+  <form method="dialog"><button autofocus>继续走走</button></form>
+</dialog>
+<script type="application/json" id="world-data">null</script>
+<script>/*__MY_ENGINE__*/</script>
+<script>
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const world = JSON.parse($('world-data').textContent);
+  if (world) {
+  const saveKey = `my-world-v1:${world.id}`;
+  const canvas = $('map');
+  const paint = canvas.getContext('2d');
+  const dialogue = $('interaction');
+  const size = 20;
+  const controls = {arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
+  const fallback = {wall:'#394452',wallTop:'#56606a',grass:'#496456',leaf:'#77916b',stone:'#757171',wood:'#a57a60',woodDark:'#765347',water:'#435f73'};
+  const colors = {...fallback, ...world.palette};
+  let state = MyWorld.create(world, Date.now());
+  let recovery = '';
+  let lastStep = -Infinity;
+  try {
+    const stored = localStorage.getItem(saveKey);
+    if (stored) state = MyWorld.restore(world, JSON.parse(stored));
+  } catch { recovery = '上次的自动存档无法读取，可尝试导入备份。'; }
+
+  function save() {
+    try {
+      localStorage.setItem(saveKey, JSON.stringify(state));
+      $('saveStatus').textContent = '已自动保存到此浏览器。';
+    } catch { $('saveStatus').textContent = '浏览器存档不可用，请导出备份。'; }
+  }
+
+  function rect(x,y,w,h,color) {
+    paint.fillStyle = color;
+    paint.fillRect(x,y,w,h);
+  }
+
+  function tile(char, x, y) {
+    const mark = (x * 13 + y * 17) % 9;
+    const l = x * size, t = y * size;
+    const r = (dx,dy,w,h,color) => rect(l+dx,t+dy,w,h,color);
+    if (char === '#') {
+      r(0,0,20,20,colors.wall);
+      r(0,0,20,4,colors.wallTop);
+      r((x+y)%2*8,4,1,15,'#0003');
+      r(0,18,20,2,'#1b2930');
+    } else if (char === 'R') {
+      r(0,0,20,20,'#784d4b');
+      for (let j=0;j<20;j+=5) { r(0,j,20,1,'#4a383d'); r((j/5%2)*8, j+1,1,4,'#553a40'); }
+      r(0,0,20,2,'#ac7165');
+    } else if (char === 'H' || char === 'W') {
+      r(0,0,20,20,'#a9866c'); r(0,0,20,3,'#594043'); r(0,17,20,3,'#6a5251');
+      if (char === 'W') {
+        r(3,5,14,11,'#4a3c40'); r(5,6,10,8,'#f0c084'); r(9,6,1,8,'#7a553d'); r(5,10,10,1,'#7a553d');
+      }
+    } else if (char === 'r') {
+      r(0,0,20,20,'#6c555e');
+      r(2,2,16,16,'#936d75'); r(8,8,4,4,'#bd9893'); r(9,5,2,10,'#bc9d8777');
+    } else if (char === ':') {
+      r(0,0,20,20,colors.wood);
+      r(0,0,20,1,colors.woodDark);
+      r((x+y)%2*10,1,1,19,colors.woodDark);
+      r(mark,12,6,1,'#f5ca9d34');
+    } else if (char === 'p' || char === '.') {
+      r(0,0,20,20,colors.stone);
+      r(0,0,20,1,'#0003');
+      r((y%2)*9,1,1,19,'#0003');
+      r(mark,11,9,2,'#c7c8ca42');
+    } else if (char === '~') {
+      r(0,0,20,20,colors.water);
+      r(mark,7,10,1,'#b9d4ce77');
+      r(13-mark,16,6,1,'#1114');
+    } else {
+      r(0,0,20,20,colors.grass);
+      r(mark,4,3,1,colors.leaf);
+      r(15-mark,15,1,3,colors.leaf);
+      if (char === 'f') {
+        r(mark,10,2,5,'#c99e75');
+        r(mark-2,12,6,1,'#e3bc8c');
+        r(16-mark,5,3,3,'#cc9091');
+      }
+    }
+  }
+
+  function drawPerson(r, coat, face) {
+    r(5,16,10,2,'#262a2a'); r(6,14,3,4,'#36474b'); r(11,14,3,4,'#36474b');
+    r(5,8,10,7,coat); r(8,8,4,2,'#ecbe94');
+    r(6,3,8,3,'#44342f'); r(7,6,6,3,'#e8b890');
+    if (face === 'up') r(7,5,6,4,'#44342f');
+    else r(face === 'left' ? 7 : face === 'right' ? 12 : 9,6,1,1,'#2a2422');
+    r(3,11,2,3,coat); r(15,11,2,3,coat);
+  }
+
+  function drawEntity(entity) {
+    const r = (x,y,w,h,color) => rect(entity.x*size+x,entity.y*size+y,w,h,color);
+    const hasItem = Object.values(state.items).includes(entity.id);
+    switch (entity.sprite) {
+      case 'door':
+        r(1,2,18,16,'#503b34'); r(3,1,14,2,'#e4a873'); r(4,3,12,14,'#ba8157');
+        r(7,5,6,6,'#efc990'); r(12,13,2,1,'#fce3aa'); r(2,17,16,2,'#392e2c');
+        break;
+      case 'shelf': {
+        const covers = [['#b86b60','#ddb66c','#8eab7d'],['#6e91ac','#a87391','#ddba7c'],['#718f68','#d48e5a','#b5ad70'],['#ad7c9b','#8daac3','#e3a77e']];
+        const [first,second,third] = covers[entity.daily ? state.day % entity.daily.length % covers.length : 0];
+        r(0,1,20,17,'#4c3530'); r(1,2,18,3,'#dc9860'); r(1,12,18,3,'#b97c53');
+        r(3,6,3,6,first); r(7,5,3,7,second); r(11,7,2,5,third);
+        if (hasItem) r(15,6,3,6,'#80bdd5');
+        break;
+      }
+      case 'table':
+        r(2,5,16,12,'#593f36'); r(1,4,18,9,'#d2a07b'); r(2,13,16,2,'#925c45');
+        r(13,2,3,7,'#f5c47d'); r(12,0,5,3,'#fbe2a1');
+        if (hasItem) { r(5,6,5,4,'#6ba4c6'); r(5,9,5,1,'#f2d3a5'); }
+        break;
+      case 'bed':
+        r(2,3,16,15,'#503632'); r(3,4,14,12,'#dcc2a3');
+        r(5,4,10,4,'#e8d4b8'); r(3,8,14,7,'#a47172'); r(3,14,14,1,'#ceaaa5');
+        break;
+      case 'radio':
+        r(1,9,18,9,'#684c3a'); r(2,7,16,7,'#b17553'); r(4,8,8,4,'#503d31');
+        r(13,9,3,3,'#f5cd8a'); r(6,4,1,4,'#5a4d3e');
+        break;
+      case 'lamp':
+        r(2,2,16,16,'#e6bf582c'); r(9,4,2,14,'#463d35'); r(6,4,8,6,'#fed89a');
+        r(5,3,10,2,'#604831'); r(7,17,6,2,'#5d5043');
+        break;
+      case 'tree':
+        r(8,11,4,8,'#624c38'); r(3,2,14,11,'#284e49'); r(1,5,18,6,'#3c6c58');
+        r(4,1,10,4,colors.leaf); r(3,8,7,3,'#5e8865');
+        break;
+      case 'person':
+        drawPerson(r,'#8a726f','down');
+        break;
+      default:
+        r(3,7,14,11,'#734f41'); r(2,5,16,4,'#d3a476');
+    }
+  }
+
+  function draw() {
+    const scene = world.scenes[state.player.scene];
+    const width = scene.tiles[0].length*size, height = scene.tiles.length*size;
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    scene.tiles.forEach((row,y) => [...row].forEach((char,x) => tile(char,x,y)));
+    const entity = MyWorld.target(world,state);
+    for (const thing of scene.entities) drawEntity(thing);
+    const p = state.player;
+    drawPerson((x,y,w,h,color) => rect(p.x*size+x,p.y*size+y,w,h,color),'#f1b568',p.face);
+    if (entity) {
+      rect(entity.x*size+8,entity.y*size+1,4,2,'#fff1a5');
+      rect(entity.x*size+9,entity.y*size+3,2,1,'#fff1a5');
+    }
+    $('place').textContent = scene.name;
+    $('clock').textContent = `第 ${state.day+1} 天`;
+    $('hint').textContent = entity ? `面前是${entity.name}，按 E 互动。` : '方向键 / WASD 移动，面向物件按 E。';
+    $('interact').disabled = !entity;
+    const carried = Object.entries(state.items).filter(([,location]) => location === 'bag');
+    $('bag').replaceChildren(...(carried.length ? carried.map(([id]) => world.items[id].name) : ['暂时是空的']).map(name => {
+      const row = document.createElement('li');
+      if (carried.length) row.className = 'item';
+      row.textContent = name;
+      return row;
+    }));
+  }
+
+  function interact() {
+    const entity = MyWorld.target(world,state);
+    if (!entity || dialogue.open) return;
+    if (entity.portal) {
+      if (MyWorld.enter(world,state,entity.id)) { draw(); save(); }
+      return;
+    }
+    $('entityName').textContent = entity.name;
+    renderActions(entity);
+    dialogue.showModal();
+  }
+
+  function renderActions(entity, message) {
+    const stock = MyWorld.stock(entity,state);
+    const present = Object.entries(state.items).filter(([,location]) => location === entity.id)
+      .map(([id]) => world.items[id].name);
+    $('entityText').textContent = [message || entity.text, stock && `今日橱窗 · ${stock}`, present.length && `这里有 · ${present.join('、')}`].filter(Boolean).join('\n\n');
+    const actions = (entity.actions || []).flatMap((action,index) => {
+      if (!MyWorld.available(state,action)) return [];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'primary';
+      button.textContent = action.label;
+      button.addEventListener('click', () => {
+        const line = MyWorld.act(world,state,entity.id,index);
+        if (line) { draw(); save(); renderActions(entity,line); }
+      });
+      return [button];
+    });
+    $('options').replaceChildren(...actions);
+    if (message) dialogue.querySelector('form button').focus();
+  }
+
+  function move(direction) {
+    if (dialogue.open) return;
+    const priorFace = state.player.face;
+    const moved = MyWorld.step(world,state,direction);
+    if (moved || state.player.face !== priorFace) { draw(); save(); }
+  }
+
+  window.addEventListener('keydown', event => {
+    if (dialogue.open || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const key = event.key.toLowerCase();
+    if (Object.hasOwn(controls,key)) {
+      event.preventDefault();
+      const time = performance.now();
+      if (!event.repeat || time-lastStep >= 125) { lastStep = time; move(controls[key]); }
+    }
+    if (key === 'e' && !event.repeat) interact();
+  });
+  $('interact').addEventListener('click',interact);
+  for (const button of document.querySelectorAll('[data-dir]')) {
+    let held;
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || held) return;
+      button.setPointerCapture(event.pointerId);
+      move(button.dataset.dir);
+      held = setInterval(() => move(button.dataset.dir),135);
+    });
+    function release() { clearInterval(held); held = undefined; }
+    for (const name of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(name,release);
+    window.addEventListener('blur',release);
+    button.addEventListener('click',event => { if (event.detail === 0) move(button.dataset.dir); });
+  }
+  canvas.addEventListener('click', event => {
+    if (dialogue.open) return;
+    const area = canvas.getBoundingClientRect();
+    const x = Math.floor((event.clientX-area.left)/area.width*canvas.width/size);
+    const y = Math.floor((event.clientY-area.top)/area.height*canvas.height/size);
+    const {x:px,y:py} = state.player;
+    const dir = Object.entries(MyWorld.directions).find(([, [dx,dy]]) => px+dx === x && py+dy === y)?.[0];
+    if (dir) { move(dir); interact(); }
+  });
+
+  $('export').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${world.id}-save.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    $('saveStatus').textContent = '已交给浏览器下载存档。';
+  });
+  $('import').addEventListener('click', () => $('saveFile').click());
+  $('saveFile').addEventListener('change', async () => {
+    const input = $('saveFile');
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 1_000_000) throw new Error('存档文件过大。');
+      const next = MyWorld.restore(world,JSON.parse(await file.text()));
+      MyWorld.advance(next,Date.now());
+      state = next;
+      draw();
+      save();
+    } catch { $('saveStatus').textContent = '无法读取这个存档，当前进度保留。'; }
+    finally { input.value = ''; }
+  });
+  function updateClock() {
+    if (MyWorld.advance(state,Date.now())) {
+      draw();
+      save();
+      if (dialogue.open) renderActions(MyWorld.target(world,state));
+    }
+  }
+  $('title').textContent = world.title;
+  $('subtitle').textContent = world.subtitle;
+  document.title = `${world.title} · My`;
+  MyWorld.advance(state,Date.now());
+  draw();
+  if (recovery) $('saveStatus').textContent = recovery;
+  else save();
+  window.addEventListener('focus',updateClock);
+  setInterval(updateClock,60_000);
+  } else {
+    $('title').textContent = 'My 世界模板';
+    $('subtitle').textContent = '生成世界后，使用独立 HTML 打开。';
+    document.querySelector('.layout').hidden = true;
+    document.querySelector('.layout').style.display = 'none';
+    const demo = document.createElement('a');
+    demo.href = '../../../../examples/lantern-lane.html';
+    demo.textContent = '试玩《灯下书巷》';
+    demo.style.color = '#f0bd79';
+    document.querySelector('main').append(demo);
+  }
+</script>
+</html>

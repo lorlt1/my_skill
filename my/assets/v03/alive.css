@@ -1,0 +1,13 @@
+.moment{width:max-content;max-width:100%;margin:6px 0 0;padding:3px 8px;color:#efdbb3;background:#16271edc;border:1px solid #d2c78d55;border-radius:5px;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.04em}
+.moment:empty{display:none}
+#settings{overflow:auto;overscroll-behavior:contain;max-height:min(72dvh,630px);scrollbar-width:thin}
+.range,.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px;font-size:13px;color:var(--white)}
+.range input{max-width:58%;accent-color:#e9c773}
+.setting input{accent-color:#e9c773}
+.setting select{max-width:64%;color:inherit;background:#283d36;border:1px solid #c5be9670;border-radius:4px;padding:3px 5px;font:inherit}
+.scene-fade{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:#15241e;transition:opacity 145ms ease}
+.scene-fade.active{opacity:1}
+.clean .mast,.clean .atlas,.clean .playbar,.clean .hud-panel{visibility:hidden;pointer-events:none}
+.clean #map:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.scene-fade{transition:none}}
+@media (max-width:440px){.moment{font-size:10px}.range,.setting{font-size:12px}#settings{max-height:min(68dvh,560px)}}

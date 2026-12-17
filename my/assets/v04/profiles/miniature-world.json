@@ -1,0 +1,56 @@
+{
+  "style_id": "miniature-world",
+  "name": "Miniature World",
+  "zh_name": "微缩模型",
+  "status": "experimental",
+  "palette": {
+    "panel": "#3b2f29",
+    "text": "#fff2de",
+    "accent": "#e6b58e",
+    "ink": "#50352a",
+    "cloth": "#78847b",
+    "detail": "#c47860"
+  },
+  "projection": {
+    "composition": "diorama",
+    "angle": 60,
+    "view": "fixed-planar",
+    "camera_span": 1.07
+  },
+  "character_scale": 1.02,
+  "movement_animation": {
+    "avatar": "miniature",
+    "step_ms": 121
+  },
+  "texture_rules": {
+    "sampling": "linear",
+    "material": "plaster"
+  },
+  "lighting_profile": {
+    "shadow": 0.42,
+    "ambient": 1
+  },
+  "environment_profile": {
+    "description": "近地模型雾与轻幅风标",
+    "pace": 0.65,
+    "density": 0.6,
+    "suggested_effect": "birds"
+  },
+  "ui_theme": {
+    "radius": 9,
+    "font": "sans"
+  },
+  "audio_profile": {
+    "ambient": 0.65,
+    "steps": 0.72
+  },
+  "asset_generation_rules": {
+    "world": "建筑和栽培地围成桌面模型，保留有厚度的底座。",
+    "architecture": "木件工坊、铸造石步、可见压纹底座",
+    "texture": "石膏、植绒草与手涂椴木",
+    "projection": "正交俯视模型，所有走道保持焦内",
+    "interior": "剖面模型室、可拆顶家具、漆木脚步",
+    "prompt": "原创手工微缩模型。铸件、木纹、植绒侧缘，柔和摄影光，无广角畸变。",
+    "gate": "底座与人偶比例统一，墙缘与接触影可辨"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.8",
+  "world_id": "demo-harbor",
+  "fictional": true,
+  "title": "潮水退到第几格",
+  "memories": [
+    {
+      "id": "jetty",
+      "source": "fiction-1",
+      "kind": "habit",
+      "importance": 5,
+      "share": true,
+      "caption": "每次从码头出发，我都会先给渡船拍一张照片，记下那天的潮位。",
+      "emotion": "期待",
+      "name": "清晨渡口",
+      "action": "升起信号旗",
+      "dialogue": {
+        "hello": "潮水刚退。把旗升起来，给下一班渡船一个信号。",
+        "reply": "旗升起来了。拍照时，记得把水线也留进画面里。",
+        "again": "今天的水线，好像又低了一格。"
+      }
+    },
+    {
+      "id": "film",
+      "source": "fiction-2",
+      "kind": "experience",
+      "importance": 4,
+      "share": true,
+      "caption": "在海边的暗房里，第一张冲洗成功的底片只拍到一双湿漉漉的鞋。",
+      "name": "潮汐照相馆",
+      "action": "冲洗底片",
+      "time": "日落",
+      "dialogue": {
+        "hello": "别急，等相纸上浮出第一点轮廓。你觉得拍到了什么？",
+        "reply": "原来是一双湿鞋！你想把这张照片洗成哪一种色调？",
+        "again": "这双鞋的照片还挂在墙上。"
+      },
+      "echo": {
+        "from": "jetty",
+        "line": "刚才的旗子映在水面上，好像一小块底片。"
+      }
+    },
+    {
+      "id": "cat",
+      "source": "fiction-3",
+      "kind": "relationship",
+      "importance": 3,
+      "share": true,
+      "caption": "橘猫总在我收起相机后跳上窗台。后来我学会多留一张底片。",
+      "motif": "cat",
+      "name": "橘猫小屋",
+      "action": "等猫回头",
+      "dialogue": {
+        "hello": "把相机先放下。你不动，它反而会好奇。",
+        "reply": "它回头了。你帮它挑个项圈吧。",
+        "again": "窗台上的小家伙认得你了。"
+      },
+      "echo": {
+        "from": "film",
+        "line": "暗房那张照片已经洗好了，还有一格底片吧？"
+      }
+    },
+    {
+      "id": "beam",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 4,
+      "share": true,
+      "caption": "再去一次海岛时，我想拍下灯塔的光扫过海雾的瞬间。",
+      "name": "雾港灯塔",
+      "action": "试亮灯塔",
+      "dialogue": {
+        "hello": "试着等光束扫到船身，按下快门。",
+        "reply": "如果有一天回到这里，你想拍下什么颜色的光？",
+        "again": "要不要再预演一次海雾里的快门？"
+      }
+    }
+  ]
+}

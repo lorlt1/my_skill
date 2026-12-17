@@ -1,0 +1,10 @@
+#minimap{border:1px solid #e4c29459;background:#24312c;box-shadow:inset 0 0 0 2px #14201d,0 4px 12px #08130d44}
+#collection .earned button{border:0;background:transparent;padding:5px 1px;color:inherit;text-align:left;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#d9b77677}
+#collection .earned button:hover,#collection .earned button:focus-visible{color:#fff5ce}
+#landmarkText:empty,#memoryText:empty{display:none}
+.run-touch{position:absolute;left:calc(max(18px,env(safe-area-inset-left)) + 112px);bottom:max(27px,env(safe-area-inset-bottom));pointer-events:auto;touch-action:manipulation}
+.run-touch[aria-pressed="true"]{color:#172b2a;background:#e4c183}
+@media (min-width:720px) and (pointer:fine){.run-touch{display:none}}
+#targetsPanel{max-width:min(390px,calc(100% - 32px));max-height:min(62dvh,490px);overflow:auto}
+#targetsList{display:grid;gap:8px;margin-block:12px 4px}
+#targetsList button{text-align:left;white-space:normal}

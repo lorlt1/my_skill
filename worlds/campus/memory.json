@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.6",
+  "world_id": "demo-campus",
+  "fictional": true,
+  "title": "坡上的第七盏灯",
+  "memories": [
+    {
+      "id": "workbench",
+      "source": "fiction-1",
+      "kind": "experience",
+      "importance": 5,
+      "share": true,
+      "caption": "在山城读设计研究生时，我把薄木片磨到透光，用它做出第一盏台灯。",
+      "emotion": "专注",
+      "name": "薄木工坊",
+      "action": "点亮木灯"
+    },
+    {
+      "id": "basket",
+      "source": "fiction-2",
+      "kind": "habit",
+      "importance": 4,
+      "share": true,
+      "caption": "每到傍晚，球碰到篮板的回声，就提醒我该从工作室出来了。",
+      "name": "晚风球场",
+      "action": "投出最后一球",
+      "time": "傍晚"
+    },
+    {
+      "id": "stacks",
+      "source": "fiction-3",
+      "kind": "experience",
+      "importance": 3,
+      "share": true,
+      "caption": "闭馆前的十分钟，我会在图书馆窗边画完一天的最后一张草图。",
+      "name": "窗边图书馆",
+      "action": "翻开草图"
+    },
+    {
+      "id": "tomorrow",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 4,
+      "share": true,
+      "caption": "我想把手绘的灯做成能听懂声音的装置，再带回山上的实验室。",
+      "name": "声光实验室",
+      "action": "试亮概念灯"
+    }
+  ]
+}

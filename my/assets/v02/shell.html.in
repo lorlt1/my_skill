@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>My World</title>
+  <style>/*__MY_CSS__*/</style>
+</head>
+<body>
+<main id="view" class="view" aria-label="世界地图">
+  <canvas id="map" tabindex="0" aria-label="探索地图" aria-describedby="controls"></canvas>
+  <p class="loading" id="loading" role="status">正在展开地图…</p>
+
+  <header class="mast">
+    <div class="titleplate">
+      <span class="compass" aria-hidden="true">✦</span>
+      <h1 id="title">My World</h1>
+    </div>
+    <p class="region" id="region" hidden></p>
+  </header>
+
+  <section class="atlas" aria-label="小地图与探索进度">
+    <div class="overview">
+      <canvas id="minimap" role="img" aria-label="小地图，白点是当前位置，亮菱形是已探索的记忆"></canvas>
+      <div class="tally"><span>探索进度</span><output id="memoryCount">0 / 0</output></div>
+      <progress id="progress" max="1" value="0" aria-label="记忆探索进度"></progress>
+    </div>
+    <div class="tools" role="group" aria-label="探索工具">
+      <button class="icon" type="button" id="journalToggle" aria-controls="folio" aria-expanded="false" title="探索手记" aria-label="探索手记">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 4.6 6.5 4.5 3 5.5v13c3.5-1 6.5-.9 9 1 2.5-1.9 5.5-2 9-1v-13c-3.5-1-6.5-.9-9 1Zm0 0v13"/></svg>
+      </button>
+      <button class="icon" type="button" id="fullscreen" aria-pressed="false" title="全屏" aria-label="全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M4 15.5V20h4.5M20 15.5V20h-4.5"/></svg>
+      </button>
+      <button class="icon" type="button" id="settingsToggle" aria-controls="settings" aria-expanded="false" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 12h10m4 0h2M4 17h3m4 0h9"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <aside class="folio hud-panel" id="folio" aria-labelledby="log-title" hidden>
+    <div class="panel-heading">
+      <h2 id="log-title">探索手记</h2>
+      <button class="icon dismiss" id="journalClose" type="button" aria-label="关闭手记">×</button>
+    </div>
+    <div class="tally"><span>收藏品</span><output id="collectCount">0 / 0</output></div>
+    <ul id="collection"></ul>
+    <h3>已读记忆</h3>
+    <ul id="journal"></ul>
+    <p id="theme" class="theme-note" hidden></p>
+    <p class="save" id="saveStatus"></p>
+  </aside>
+
+  <aside class="settings hud-panel" id="settings" aria-labelledby="settings-title" hidden>
+    <div class="panel-heading">
+      <h2 id="settings-title">设置</h2>
+      <button class="icon dismiss" id="settingsClose" type="button" aria-label="关闭设置">×</button>
+    </div>
+    <button class="option" type="button" id="soundToggle" aria-pressed="false">环境音与脚步<span aria-hidden="true"></span></button>
+    <button class="option" type="button" id="animationsToggle" aria-pressed="true">环境动画<span aria-hidden="true"></span></button>
+    <button class="option" type="button" id="debugToggle" aria-pressed="false">调试视图 <kbd>F2</kbd><span aria-hidden="true"></span></button>
+  </aside>
+
+  <div class="playbar">
+    <div class="joystick" id="joystick" role="group" aria-label="触控移动"><span id="stick" aria-hidden="true"></span></div>
+    <div class="guidance">
+      <div class="zoom" role="group" aria-label="地图缩放">
+        <button class="icon" type="button" id="zoomOut" title="缩小" aria-label="缩小">−</button>
+        <button class="icon" type="button" id="zoomIn" title="放大" aria-label="放大">+</button>
+      </div>
+      <p class="keys" id="controls"><kbd>WASD</kbd> / <kbd>↑ ↓ ← →</kbd> 移动 <span>·</span> <kbd>E</kbd> 查看</p>
+    </div>
+    <div class="action">
+      <p id="hint" role="status">沿着路寻找记忆。</p>
+      <button class="primary" type="button" id="interact" disabled>查看记忆 <kbd>E</kbd></button>
+    </div>
+  </div>
+  <p class="notice" id="notice" role="status" hidden></p>
+</main>
+
+<dialog id="panel" aria-labelledby="panelTitle">
+  <form method="dialog"><button type="submit" class="icon close" aria-label="关闭记忆">×</button></form>
+  <p class="kind" id="memoryKind"></p>
+  <h2 id="panelTitle"></h2>
+  <p class="summary" id="landmarkText"></p>
+  <p class="story" id="memoryText"></p>
+  <div class="reward" id="reward" hidden><span aria-hidden="true">✦</span><div><strong id="rewardName"></strong><p id="rewardText"></p></div></div>
+  <form method="dialog"><button type="submit" class="primary" autofocus>继续探索</button></form>
+</dialog>
+
+<script id="world-data" type="application/json">__MY_WORLD_DATA__</script>
+<script id="world-assets" type="application/json">__MY_EMBEDDED_ASSETS__</script>
+<script>/*__MY_LOGIC__*/</script>
+<script>/*__MY_GEOMETRY__*/</script>
+<script>/*__MY_VISUAL__*/</script>
+<script>/*__MY_INTERACTION__*/</script>
+</body>
+</html>

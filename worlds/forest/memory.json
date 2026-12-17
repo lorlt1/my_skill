@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.6",
+  "world_id": "demo-forest",
+  "fictional": true,
+  "title": "春天的借阅卡",
+  "memories": [
+    {
+      "id": "class",
+      "source": "fiction-1",
+      "kind": "experience",
+      "importance": 5,
+      "share": true,
+      "caption": "到山村小学教书的第一天，孩子们把一片叶子夹进了我的课本。",
+      "emotion": "温暖",
+      "name": "林间小学",
+      "action": "敲响下课铃"
+    },
+    {
+      "id": "garden",
+      "source": "fiction-2",
+      "kind": "habit",
+      "importance": 4,
+      "share": true,
+      "caption": "午后，我们轮流给菜园浇水。门口那一排向日葵总朝着操场。",
+      "name": "向阳花圃",
+      "action": "给幼苗浇水",
+      "time": "午后"
+    },
+    {
+      "id": "books",
+      "source": "fiction-3",
+      "kind": "experience",
+      "importance": 4,
+      "share": true,
+      "caption": "我把旧书架搬到走廊尽头，写下第一张借阅卡。",
+      "name": "走廊书屋",
+      "action": "盖下借阅章"
+    },
+    {
+      "id": "seeds",
+      "source": "fiction-4",
+      "kind": "goal",
+      "importance": 3,
+      "share": true,
+      "caption": "我想建一间小温室，让每个班都能留下一罐自己的种子。",
+      "name": "种子温室",
+      "action": "种下心愿"
+    },
+    {
+      "id": "mail",
+      "source": "fiction-5",
+      "kind": "relationship",
+      "importance": 2,
+      "share": true,
+      "caption": "每年秋天，我都把压平的叶子装进信封，寄给已经毕业的孩子。",
+      "name": "秋叶邮所",
+      "action": "投递明信片"
+    }
+  ]
+}
